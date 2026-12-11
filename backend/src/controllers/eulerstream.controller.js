@@ -1,6 +1,9 @@
 
 const eulerstreamService = require("../services/eulerstream.service");
 
+// Mapeo de videos
+const { mapVideos } = require("../utils/video.mapper");
+
 // Obtener videos de un usuario
 async function obtenerVideosUsuario(req, res, next) {
   try {
@@ -19,10 +22,15 @@ async function obtenerVideosUsuario(req, res, next) {
       cursor
     );
 
+    const mappedData = {
+      ...data,
+      videos: mapVideos(data?.videos)
+    };
+
     return res.status(200).json({
       success: true,
       source: "Eulerstream",
-      data
+      data: mappedData
     });
   } catch (error) {
     next(error);
@@ -54,10 +62,15 @@ async function obtenerVideosHashtag(req, res, next) {
       page
     );
 
+    const mappedData = {
+      ...data,
+      videos: mapVideos(data?.videos)
+    };
+
     return res.status(200).json({
       success: true,
       source: "Eulerstream",
-      data
+      data: mappedData
     });
   } catch (error) {
     next(error);
