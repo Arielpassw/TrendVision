@@ -8,6 +8,9 @@ const errorMiddleware = require("./middlewares/error.middleware");
 
 const app = express();
 
+// Rutas
+const eulerstreamRoutes = require("./routes/eulerstream.routes");
+
 // Seguridad HTTP
 app.use(helmet());
 
@@ -43,6 +46,9 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+// Rutas de integración con Eulerstream
+app.use("/api/eulerstream", eulerstreamRoutes);
 
 // Middleware global de errores
 app.use(errorMiddleware);
