@@ -11,6 +11,9 @@ const app = express();
 // Rutas
 const eulerstreamRoutes = require("./routes/eulerstream.routes");
 
+// Rutas de recomendaciones
+const recommendationRoutes = require("./routes/recommendation.routes");
+
 // Seguridad HTTP
 app.use(helmet());
 
@@ -49,6 +52,9 @@ app.get("/api/health", (req, res) => {
 
 // Rutas de integración con Eulerstream
 app.use("/api/eulerstream", eulerstreamRoutes);
+
+// Rutas de recomendaciones
+app.use("/api/recommendations", recommendationRoutes);
 
 // Middleware global de errores
 app.use(errorMiddleware);
