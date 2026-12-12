@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/recommendation.dart';
 import '../providers/recommendation_provider.dart';
@@ -16,9 +17,7 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  final TextEditingController _sourceController =
-      TextEditingController();
-
+  final TextEditingController _sourceController = TextEditingController();
   final MotionService _motionService = MotionService();
 
   String _sourceType = 'hashtag';
@@ -179,10 +178,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               const Text(
                 'Encuentra contenido relevante de TikTok '
                 'mediante análisis inteligente.',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
               const SizedBox(height: 20),
 
@@ -227,9 +223,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       : 'Ejemplo: tv_asahi_news',
                   hintStyle: const TextStyle(color: Colors.white38),
                   prefixIcon: Icon(
-                    _sourceType == 'hashtag'
-                        ? Icons.tag
-                        : Icons.person,
+                    _sourceType == 'hashtag' ? Icons.tag : Icons.person,
                     color: const Color(0xFF8B5CF6),
                   ),
                   filled: true,
@@ -290,9 +284,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton.icon(
-                  onPressed: provider.isLoading
-                      ? null
-                      : _searchRecommendations,
+                  onPressed:
+                      provider.isLoading ? null : _searchRecommendations,
                   icon: const Icon(Icons.auto_awesome),
                   label: const Text(
                     'Generar recomendaciones',
@@ -355,9 +348,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                ...provider.recommendations.map(
-                  _buildRecommendationCard,
-                ),
+                ...provider.recommendations.map(_buildRecommendationCard),
               ],
             ],
           ),
@@ -510,7 +501,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Miniatura del video.
           Stack(
             children: [
               AspectRatio(
@@ -526,7 +516,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       )
                     : _buildImagePlaceholder(),
               ),
-
               Positioned(
                 top: 12,
                 left: 12,
@@ -535,7 +524,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const Color(0xFF8B5CF6),
                 ),
               ),
-
               if (video.indicators.durationSeconds > 0)
                 Positioned(
                   bottom: 10,
@@ -569,7 +557,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Información del creador.
                 Row(
                   children: [
                     _buildAuthorAvatar(video.author.avatarUrl),
@@ -623,7 +610,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 const SizedBox(height: 16),
 
-                // Descripción.
                 Text(
                   video.description.isEmpty
                       ? 'Video sin descripción'
@@ -637,7 +623,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                 ),
 
-                // Hashtags.
                 if (video.hashtags.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Wrap(
@@ -669,7 +654,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const Divider(color: Colors.white12),
                 const SizedBox(height: 12),
 
-                // Estadísticas.
                 const Text(
                   'Interacciones',
                   style: TextStyle(
@@ -709,7 +693,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 const SizedBox(height: 18),
 
-                // Puntuaciones.
                 _buildScoreRow(
                   'Relevancia',
                   video.trendIndicators.relevance,
@@ -725,6 +708,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 _buildScoreRow(
                   'Vigencia',
                   video.trendIndicators.freshness,
+                ),
+
+                const SizedBox(height: 16),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () => _openTikTokVideo(video),
+                    icon: const Icon(Icons.open_in_new),
+                    label: const Text('Ver en TikTok'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF8B5CF6),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
                 ),
 
                 if (video.recommendation.matchedTopics.isNotEmpty) ...[
@@ -765,6 +767,54 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  Future<void> _openTikTokVideo(RecommendationVideo video) async {
+    final username = video.author.username?.trim();
+    final videoId = video.id.trim();
+
+    if (username == null ||
+        username.isEmpty ||
+        videoId.isEmpty ||
+        username.contains('/') ||
+        username.contains(' ')) {
+      _showOpenVideoError(
+        'No se pudo obtener un enlace válido para este video.',
+      );
+      return;
+    }
+
+    final uri = Uri.https(
+      'www.tiktok.com',
+      '/@$username/video/$videoId',
+    );
+
+    try {
+      final opened = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!opened && mounted) {
+        _showOpenVideoError(
+          'No se pudo abrir el video. Comprueba tu conexión.',
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+
+      _showOpenVideoError(
+        'Ocurrió un error al intentar abrir TikTok.',
+      );
+    }
+  }
+
+  void _showOpenVideoError(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
   Widget _buildImagePlaceholder() {
     return Container(
       color: const Color(0xFF252D46),
@@ -786,7 +836,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               avatarUrl.startsWith('http')
           ? NetworkImage(avatarUrl)
           : null,
-      child: avatarUrl == null || !avatarUrl.startsWith('http')
+      child: avatarUrl == null ||
+              !avatarUrl.startsWith('http')
           ? const Icon(
               Icons.person,
               color: Colors.white70,
@@ -820,11 +871,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
-          size: 16,
-          color: Colors.white54,
-        ),
+        Icon(icon, size: 16, color: Colors.white54),
         const SizedBox(width: 5),
         Text(
           _formatNumber(value),
