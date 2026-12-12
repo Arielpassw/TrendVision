@@ -1,135 +1,475 @@
 # TrendVision 📱
 
-**Aplicación móvil de exploración, análisis y descubrimiento de tendencias de TikTok desarrollada con Flutter y Dart.**
+**Aplicación móvil para explorar, analizar y descubrir tendencias de TikTok mediante Flutter, Dart y un sistema de recomendaciones conectado a una API REST.**
+
+<p align="center">
+  <strong>Explora tendencias · Analiza contenido · Descubre recomendaciones</strong>
+</p>
 
 ## 1. Descripción del proyecto
 
-TrendVision es una aplicación móvil que busca ofrecer una experiencia de exploración de contenido digital inspirada en plataformas de videos cortos como TikTok.
+TrendVision es una aplicación móvil desarrollada con Flutter y Dart que permite consultar videos de TikTok y obtener recomendaciones de contenido según los intereses seleccionados por el usuario.
 
-El proyecto tiene como finalidad integrar el consumo de APIs externas con los sensores y capacidades de los dispositivos móviles, permitiendo consultar videos, explorar tendencias y generar recomendaciones personalizadas a partir de la información obtenida.
+La aplicación utiliza un backend desarrollado con Node.js y Express, que se conecta con Eulerstream API para obtener información de TikTok, normalizar los videos y calcular indicadores de tendencias.
 
-Para obtener información del contenido se plantea utilizar **Eulerstream API**, un servicio que permite acceder a diferentes datos relacionados con TikTok.
+Además, integra el acelerómetro del dispositivo para permitir que el usuario genere nuevas búsquedas mediante un movimiento de agitación del teléfono.
 
-Además, se incorporarán funcionalidades que aprovechen los recursos del dispositivo, como el GPS y el acelerómetro, para ofrecer una experiencia de interacción más dinámica.
+TrendVision busca transformar los datos disponibles de los videos en recomendaciones organizadas según su relevancia, interacción, popularidad y vigencia.
 
-## 2. Objetivo general
+## 2. Objetivos
 
-Diseñar y desarrollar una aplicación móvil utilizando Flutter y Dart que permita explorar contenido de TikTok, analizar tendencias y generar recomendaciones mediante el consumo de una API externa y la integración de sensores del dispositivo.
+### Objetivo general
 
-## 3. Objetivos específicos
+Desarrollar una aplicación móvil que permita explorar y analizar tendencias de TikTok mediante el consumo de servicios web, el procesamiento de información y la integración de sensores del dispositivo.
 
-- Integrar Eulerstream API para consultar información de videos, perfiles y tendencias de TikTok.
-- Desarrollar una interfaz moderna e intuitiva inspirada en aplicaciones de videos cortos.
-- Implementar navegación entre diferentes pantallas.
-- Utilizar el GPS para identificar la ubicación del usuario y explorar tendencias relacionadas con su zona, cuando los datos disponibles lo permitan.
-- Incorporar el acelerómetro para detectar movimientos del dispositivo y activar la búsqueda de nuevas tendencias.
-- Implementar un sistema de clasificación y recomendación de contenido según los intereses del usuario.
-- Gestionar estados de carga, errores de conexión, permisos y respuestas inválidas de la API.
-- Generar una versión APK para su instalación y validación en un dispositivo Android físico.
+### Objetivos específicos
 
-## 4. Funcionalidades planificadas
+- Integrar Flutter con un backend REST desarrollado en Node.js.
+- Consultar videos de TikTok mediante Eulerstream API.
+- Permitir búsquedas por usuario y hashtag.
+- Clasificar contenido según categorías de interés.
+- Calcular indicadores de tendencias y puntuaciones de recomendación.
+- Mostrar información de videos, creadores, estadísticas y miniaturas.
+- Integrar el acelerómetro para activar búsquedas mediante movimientos del teléfono.
+- Facilitar la apertura de los videos recomendados mediante enlaces de TikTok.
+- Gestionar estados de carga y errores de conexión.
+- Generar una APK para dispositivos Android.
 
-### 4.1. Inicio – Exploración de videos
-- Visualización de videos obtenidos mediante Eulerstream.
-- Navegación vertical entre contenidos.
-- Consulta de información de los videos.
-- Exploración de contenido popular.
+## 3. Funcionalidades implementadas
 
-### 4.2. Tendencias – Análisis de contenido
-- Consulta de hashtags y tendencias.
-- Clasificación de contenido por categorías.
-- Análisis de información disponible de los videos.
-- Generación de recomendaciones según los intereses del usuario.
+### 3.1. Exploración de contenido
 
-### 4.3. Cerca de mí – Exploración geográfica
-- Solicitud de permisos de ubicación.
-- Obtención de coordenadas mediante GPS.
-- Exploración de tendencias relacionadas con la ubicación, si la API proporciona información geográfica suficiente.
-- Gestión de permisos de ubicación denegados.
+La pantalla principal permite realizar búsquedas utilizando dos modalidades:
 
-### 4.4. Perfil – Preferencias del usuario
-- Visualización de información del perfil.
-- Selección de categorías de interés.
-- Gestión de contenido favorito.
-- Personalización de las recomendaciones.
+- **Por hashtag:** consulta videos relacionados con una etiqueta.
+- **Por usuario:** consulta videos publicados por una cuenta de TikTok.
 
-## 5. Integración de sensores y capacidades del dispositivo
+### 3.2. Selección de categorías
 
-| Tecnología | Funcionalidad prevista |
+El usuario puede seleccionar una o varias categorías para orientar las recomendaciones.
+
+Categorías disponibles:
+
+| Categoría | Identificador |
 |---|---|
-| GPS | Identificar la ubicación del usuario y facilitar la exploración geográfica. |
-| Acelerómetro | Detectar el movimiento del dispositivo para descubrir nuevas tendencias. |
-| Cámara (opcional) | Capturar una fotografía para personalizar el perfil. |
+| Tecnología | `tecnologia` |
+| Deportes | `deportes` |
+| Música | `musica` |
+| Videojuegos | `videojuegos` |
+| Noticias | `noticias` |
+| Entretenimiento | `entretenimiento` |
+| Educación | `educacion` |
+| Ciencia | `ciencia` |
+| Moda | `moda` |
+| Cocina | `cocina` |
+| Viajes | `viajes` |
+| Humor | `humor` |
 
-Una de las funcionalidades diferenciadoras será la posibilidad de agitar el dispositivo para descubrir una tendencia. El sistema utilizará las preferencias del usuario para priorizar las recomendaciones.
+### 3.3. Tarjetas de recomendaciones
 
-## 6. Regla de negocio
+Los resultados se presentan mediante tarjetas que muestran:
 
-TrendVision implementará un mecanismo de clasificación y recomendación de tendencias.
+- Miniatura del video.
+- Nombre y usuario del creador.
+- Imagen de perfil del creador, cuando está disponible.
+- Estado de verificación, cuando corresponde.
+- Descripción del video.
+- Hashtags relacionados.
+- Visualizaciones, likes, comentarios, compartidos y guardados.
+- Puntuación de tendencia.
+- Puntuación de recomendación.
+- Indicadores de relevancia, interacción, popularidad y vigencia.
+- Categorías relacionadas.
+- Fecha de publicación y duración, cuando están disponibles.
 
-La aplicación procesará la información obtenida desde la API, considerando datos disponibles como hashtags, descripciones, categorías y estadísticas de los videos.
+### 3.4. Apertura de videos de TikTok
 
-A partir de estos datos se calculará una puntuación de relevancia para organizar los contenidos y recomendar aquellos que tengan mayor relación con los intereses seleccionados por el usuario.
+Las tarjetas incorporan un botón para abrir el video correspondiente mediante un enlace público construido con el identificador del video y el nombre del usuario.
 
-El objetivo es transformar los datos obtenidos de la API en información útil, en lugar de limitarse a mostrar contenido sin procesamiento.
+La apertura depende de que el contenido continúe disponible y sea accesible públicamente.
 
-## 7. Tecnologías previstas
+### 3.5. Integración del acelerómetro
 
-- **Flutter:** desarrollo de la aplicación móvil.
-- **Dart:** lenguaje de programación.
-- **Eulerstream API:** consulta de información relacionada con TikTok.
-- **Provider:** gestión del estado de la aplicación.
-- **HTTP:** consumo de servicios externos.
-- **Geolocator:** acceso a la ubicación GPS.
-- **Sensors Plus:** lectura de datos del acelerómetro.
-- **Video Player:** reproducción de contenido audiovisual.
-- **Camera:** captura de fotografías, como funcionalidad complementaria.
+TrendVision utiliza el acelerómetro mediante el paquete `sensors_plus`.
 
-## 8. Arquitectura del proyecto
+Al detectar una agitación del dispositivo, la aplicación puede iniciar una nueva búsqueda utilizando la fuente y las categorías seleccionadas.
 
-Se plantea organizar el código mediante una separación de responsabilidades:
+Esta funcionalidad permite interactuar con las recomendaciones sin depender exclusivamente del botón de búsqueda.
+
+## 4. Sistema de recomendaciones
+
+El backend procesa la información recibida desde Eulerstream y calcula indicadores para organizar los videos.
+
+### Indicadores de tendencias
+
+La puntuación general de tendencia considera cuatro componentes:
+
+| Indicador | Peso |
+|---|---:|
+| Relevancia | 30 % |
+| Interacción | 30 % |
+| Popularidad | 20 % |
+| Vigencia | 20 % |
+
+Fórmula:
 
 ```text
-lib/
-├── main.dart
-├── models/
-├── services/
-├── providers/
-├── screens/
-├── widgets/
-└── utils/
+Trend Score =
+(Relevancia × 0.30) +
+(Interacción × 0.30) +
+(Popularidad × 0.20) +
+(Vigencia × 0.20)
 ```
 
-- **models:** definición de las estructuras de datos.
-- **services:** comunicación con Eulerstream y acceso a los sensores.
-- **providers:** gestión del estado y datos compartidos.
-- **screens:** pantallas principales de la aplicación.
-- **widgets:** componentes reutilizables de la interfaz.
-- **utils:** constantes y funciones auxiliares.
+### Puntuación de recomendación
 
-Las credenciales de la API deberán protegerse y no exponerse directamente en el código distribuido dentro del APK.
+El backend también contempla la afinidad con el historial de interacciones.
 
-## 9. Validación y pruebas
+Cuando existe historial válido:
 
-Durante el desarrollo se realizarán pruebas para verificar:
+```text
+Recommendation Score =
+(Trend Score × 0.80) +
+(History Affinity × 0.20)
+```
 
-- Conectividad con Eulerstream API.
-- Correcta visualización de los contenidos.
-- Funcionamiento de la navegación.
-- Lectura del GPS y acelerómetro.
-- Gestión de permisos del dispositivo.
-- Tratamiento de errores de red.
-- Comportamiento cuando no existan datos disponibles.
-- Instalación y ejecución de la APK en un dispositivo Android físico.
+Cuando no existe historial válido, se utiliza la puntuación de tendencia.
 
-## 10. Estado del proyecto
+**Nota:** el backend admite información de historial en las solicitudes, pero la persistencia y el registro de interacciones desde la aplicación móvil todavía son aspectos pendientes de desarrollo.
 
-**Fase actual:** planificación e inicio del desarrollo.
+## 5. Arquitectura del sistema
 
-Las funcionalidades descritas corresponden a los objetivos previstos y se implementarán progresivamente durante el desarrollo del proyecto.
+TrendVision utiliza una arquitectura cliente-servidor.
+
+```text
+┌──────────────────────────────┐
+│       Aplicación Flutter     │
+│                              │
+│  Interfaz de usuario         │
+│  Modelos                     │
+│  Provider                    │
+│  Servicios HTTP              │
+│  Acelerómetro                │
+└──────────────┬───────────────┘
+               │
+               │ HTTPS / JSON
+               ▼
+┌──────────────────────────────┐
+│      TrendVision Backend     │
+│                              │
+│  Node.js                     │
+│  Express                     │
+│  Controladores               │
+│  Modelos                     │
+│  Servicios                   │
+│  Motor de recomendaciones   │
+└──────────────┬───────────────┘
+               │
+               │ Axios
+               ▼
+┌──────────────────────────────┐
+│        Eulerstream API       │
+│                              │
+│  Información de TikTok       │
+│  Videos                      │
+│  Hashtags                    │
+│  Comentarios                 │
+└──────────────────────────────┘
+```
+
+Flutter se comunica exclusivamente con el backend de TrendVision. Las credenciales de Eulerstream se mantienen en el entorno del servidor y no deben incluirse en la aplicación móvil.
+
+## 6. Tecnologías utilizadas
+
+### Aplicación móvil
+
+| Tecnología | Función |
+|---|---|
+| Flutter | Desarrollo de la interfaz móvil |
+| Dart | Lenguaje de programación |
+| Provider | Gestión del estado |
+| HTTP | Comunicación con el backend |
+| Sensors Plus | Lectura del acelerómetro |
+| URL Launcher | Apertura de enlaces externos |
+| Material Design | Componentes visuales |
+
+### Backend
+
+| Tecnología | Función |
+|---|---|
+| Node.js | Entorno de ejecución |
+| Express 5 | Framework REST |
+| JavaScript | Lenguaje de programación |
+| Axios | Solicitudes HTTP |
+| Dotenv | Variables de entorno |
+| Helmet | Encabezados de seguridad |
+| CORS | Configuración de acceso |
+| Eulerstream API | Fuente de información de TikTok |
+| Render | Despliegue del servidor |
+
+## 7. Estructura del repositorio
+
+```text
+TrendVision/
+│
+├── android/
+│   └── Configuración nativa de Android
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── app.js
+│   │
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
+│
+├── lib/
+│   ├── main.dart
+│   ├── models/
+│   │   └── recommendation.dart
+│   ├── providers/
+│   │   └── recommendation_provider.dart
+│   ├── screens/
+│   │   └── explore_screen.dart
+│   └── services/
+│       ├── motion_service.dart
+│       └── recommendation_service.dart
+│
+├── web/
+│
+├── pubspec.yaml
+├── pubspec.lock
+├── analysis_options.yaml
+└── README.md
+```
+
+### Organización del frontend
+
+- `models/`: modelos para representar los videos, autores, estadísticas y puntuaciones.
+- `providers/`: administración del estado y de las recomendaciones.
+- `screens/`: pantallas y componentes principales de la interfaz.
+- `services/`: comunicación HTTP con el backend y lectura de sensores.
+- `main.dart`: punto de entrada y configuración de la aplicación.
+
+### Organización del backend
+
+El backend mantiene separadas las responsabilidades de rutas, controladores, modelos, servicios y utilidades.
+
+Para conocer sus endpoints, estructura interna y configuración detallada, consulta [`backend/README.md`](backend/README.md).
+
+## 8. Instalación y ejecución
+
+### Requisitos previos
+
+- Flutter SDK compatible con la versión de Dart especificada en `pubspec.yaml`.
+- Dart SDK.
+- Android Studio o Visual Studio Code.
+- Android SDK.
+- Node.js y npm, si se desea ejecutar el backend localmente.
+- Acceso a Eulerstream API para configurar una instancia propia del backend.
+
+### 8.1. Clonar el repositorio
+
+```powershell
+git clone https://github.com/Arielpassw/TrendVision.git
+
+cd TrendVision
+```
+
+### 8.2. Instalar dependencias de Flutter
+
+Desde la raíz del proyecto:
+
+```powershell
+flutter pub get
+```
+
+### 8.3. Ejecutar la aplicación
+
+```powershell
+flutter run
+```
+
+Para ejecutar en un dispositivo Android conectado, verifica primero que Flutter lo reconozca:
+
+```powershell
+flutter devices
+```
+
+### 8.4. Ejecutar el backend localmente
+
+Ingresar a la carpeta:
+
+```powershell
+cd backend
+```
+
+Instalar dependencias:
+
+```powershell
+npm install
+```
+
+Crear el archivo `.env` a partir de `.env.example` y configurar las variables necesarias:
+
+```env
+PORT=3000
+NODE_ENV=development
+
+EULERSTREAM_BASE_URL=https://api.eulerstream.com
+EULERSTREAM_API_KEY=TU_API_KEY
+
+CORS_ORIGIN=*
+```
+
+Iniciar en modo desarrollo:
+
+```powershell
+npm run dev
+```
+
+O iniciar el servidor:
+
+```powershell
+npm start
+```
+
+**Importante:** si Flutter se ejecuta en un teléfono físico y el backend está en tu computadora, utiliza la dirección IP local de la computadora en lugar de `localhost`. Para producción, utiliza la URL HTTPS del backend desplegado.
+
+## 9. Backend desplegado
+
+TrendVision cuenta con un backend desplegado en Render.
+
+**URL base:**
+
+```text
+https://trendvision-backend.onrender.com/api
+```
+
+**Comprobación de estado:**
+
+[https://trendvision-backend.onrender.com/api/health](https://trendvision-backend.onrender.com/api/health)
+
+El endpoint de salud permite verificar si el servidor se encuentra disponible.
+
+### Endpoints principales
+
+| Método | Endpoint | Función |
+|---|---|---|
+| GET | `/api/health` | Comprobar estado del servidor |
+| GET | `/api/eulerstream/users/:uniqueId/videos` | Consultar videos de un usuario |
+| GET | `/api/eulerstream/hashtags/:hashtag/videos` | Consultar videos por hashtag |
+| GET | `/api/eulerstream/videos/:videoId/comments` | Consultar comentarios |
+| POST | `/api/recommendations` | Generar recomendaciones |
+
+### Ejemplo de solicitud de recomendaciones
+
+```json
+{
+  "source": {
+    "type": "hashtag",
+    "hashtag": "tecnologia"
+  },
+  "selectedTopicIds": [
+    "tecnologia",
+    "noticias"
+  ],
+  "history": []
+}
+```
+
+La respuesta contiene los videos normalizados, sus indicadores y las puntuaciones calculadas por el motor de recomendaciones.
+
+## 10. Generación de APK
+
+Para generar una versión de producción de la aplicación Android:
+
+```powershell
+flutter clean
+flutter pub get
+flutter build apk --release
+```
+
+El archivo generado se encuentra en:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+Para instalarlo en un dispositivo conectado mediante ADB:
+
+```powershell
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+También puedes transferir el APK al teléfono e instalarlo manualmente, según la configuración de seguridad del dispositivo.
+
+## 11. Validación del proyecto
+
+Durante el desarrollo se utilizan los siguientes comandos:
+
+### Análisis estático
+
+```powershell
+flutter analyze
+```
+
+Permite identificar errores, problemas de estilo y avisos del código Dart.
+
+### Pruebas automatizadas
+
+```powershell
+flutter test
+```
+
+Este comando requiere que el proyecto tenga pruebas creadas dentro de la carpeta `test/`.
+
+### Ejecución
+
+```powershell
+flutter run
+```
+
+Permite validar la interfaz, la conexión con el backend y el comportamiento del acelerómetro en un dispositivo compatible.
+
+## 12. Consideraciones y limitaciones
+
+- La disponibilidad de videos, miniaturas, estadísticas y perfiles depende de los datos proporcionados por Eulerstream.
+- Los videos pueden dejar de estar disponibles o tener restricciones de acceso en TikTok.
+- El backend no utiliza una base de datos en esta versión.
+- El historial de interacciones no se persiste actualmente.
+- La integración GPS está pendiente y no forma parte de las funcionalidades implementadas en esta versión.
+- La primera solicitud al backend desplegado en el plan gratuito de Render puede tardar después de un período de inactividad.
+- La aplicación requiere conexión a Internet para consultar recomendaciones.
+- Las puntuaciones representan indicadores calculados con los datos disponibles en cada consulta; no constituyen mediciones de crecimiento histórico real.
+
+## 13. Mejoras futuras
+
+- Integrar GPS para explorar contenido según la ubicación, cuando exista información geográfica suficiente.
+- Implementar persistencia local del historial de interacciones.
+- Personalizar las recomendaciones a partir del comportamiento del usuario.
+- Incorporar nuevas pantallas para preferencias y seguimiento de tendencias.
+- Mejorar la experiencia de visualización del contenido audiovisual.
+- Añadir pruebas automatizadas para modelos, servicios y componentes de interfaz.
+- Incorporar documentación visual y evidencias de funcionamiento.
+
+## 14. Autoría
+
+**TrendVision**  
+Proyecto académico de desarrollo de aplicaciones móviles.
+
+**Repositorio:** [https://github.com/Arielpassw/TrendVision](https://github.com/Arielpassw/TrendVision)
+
+**Tecnologías principales:** Flutter, Dart, Node.js, Express y Eulerstream API.
 
 ---
 
-**Proyecto académico – Desarrollo de aplicaciones móviles**
-
-Tecnologías principales: Flutter, Dart, Eulerstream API y sensores móviles.
+*La documentación describe el estado de desarrollo del proyecto y podrá actualizarse conforme se incorporen nuevas funcionalidades.*
