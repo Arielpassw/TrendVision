@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/recommendation_provider.dart';
-import 'screens/explore_screen.dart';
+import 'screens/main_navigation.dart';
 
 void main() {
   runApp(
@@ -30,7 +30,7 @@ class MainApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: const ExploreScreen(),
+      home: const MainNavigation(),
     );
   }
 }
