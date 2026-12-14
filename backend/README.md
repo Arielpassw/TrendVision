@@ -22,6 +22,20 @@ API REST de TrendVision desarrollada con Node.js y Express. Su función es obten
 | Eulerstream API | Fuente externa de videos de TikTok |
 | Render | Despliegue del backend |
 
+### ¿Por qué utilizamos estas tecnologías?
+
+| Tecnología | Alternativa considerada | ¿Por qué se seleccionó? | Beneficio para TrendVision |
+|---|---|---|---|
+| Node.js | Python o Java | Permite crear el backend con un modelo de ejecución ligero y una gran cantidad de paquetes para servicios web. | Facilita el desarrollo rápido de la API y mantiene una integración sencilla con el frontend Flutter. |
+| Express 5 | Fastify o NestJS | Es maduro, flexible y tiene una sintaxis clara para definir rutas y middlewares. | Permite organizar la API REST sin agregar complejidad innecesaria al proyecto. |
+| JavaScript | TypeScript | Es compatible directamente con el entorno Node.js y reduce la configuración inicial. | Permite desarrollar y mantener el backend con menos pasos de compilación. |
+| Axios | API `fetch` de Node.js | Ofrece una interfaz sencilla para solicitudes HTTP y manejo centralizado de respuestas y errores. | Simplifica las consultas a Eulerstream y la normalización de sus respuestas. |
+| Dotenv | Variables configuradas únicamente en el sistema | Permite separar la configuración local del código fuente mediante archivos de entorno. | Protege valores sensibles como la API Key y facilita cambiar la configuración entre entornos. |
+| CORS | Bloqueo total o configuración manual de encabezados | Permite controlar qué clientes pueden realizar solicitudes al backend. | Facilita la integración de Flutter y otros futuros clientes. |
+| Helmet | Configuración manual de encabezados HTTP | Automatiza la inclusión de encabezados de seguridad recomendados. | Reduce riesgos comunes sin necesidad de implementar cada protección manualmente. |
+| Eulerstream API | API oficial de TikTok | Proporciona acceso a videos y comentarios mediante endpoints HTTP con una integración directa. | Permite obtener contenido y construir el motor de tendencias sin administrar una biblioteca de scraping. |
+| Render | Railway, Heroku o servidor propio | Ofrece despliegue sencillo, HTTPS y facturación sin costo inicial para este proyecto académico. | Permite publicar y probar la API pública sin administrar la infraestructura de un servidor. |
+
 **Arquitectura:** API REST.
 
 **Base de datos:** No se utiliza una base de datos en esta primera versión. Las preferencias y el historial se reciben desde Flutter para calcular las recomendaciones, sin persistirlos en el backend.
