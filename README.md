@@ -425,28 +425,28 @@ Capturas y video de la aplicación ejecutándose en un dispositivo Android. Las 
 <table>
   <tr>
     <td align="center" valign="top" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 14px;">
-      <strong>🔎 Pantalla Explorar</strong><br><br>
+      <strong> Pantalla Explorar</strong><br><br>
       <img src="docs/evidences/explorar.png" alt="Pantalla Explorar" width="260" style="border: 1px solid #d0d7de; border-radius: 12px;">
     </td>
     <td align="center" valign="top" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 14px;">
-      <strong>📋 Resultados de búsqueda</strong><br><br>
+      <strong> Resultados de búsqueda</strong><br><br>
       <img src="docs/evidences/resultados.png" alt="Resultados de búsqueda" width="260" style="border: 1px solid #d0d7de; border-radius: 12px;">
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 14px;">
-      <strong>📈 Pantalla Tendencias</strong><br><br>
+      <strong> Pantalla Tendencias</strong><br><br>
       <img src="docs/evidences/tendencias.png" alt="Pantalla Tendencias" width="260" style="border: 1px solid #d0d7de; border-radius: 12px;">
     </td>
     <td align="center" valign="top" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 14px;">
-      <strong>👤 Pantalla Mi perfil</strong><br><br>
+      <strong> Pantalla Mi perfil</strong><br><br>
       <img src="docs/evidences/perfil.png" alt="Pantalla Mi perfil" width="260" style="border: 1px solid #d0d7de; border-radius: 12px;">
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 16px;">
-      <strong>📱 Integración del acelerómetro</strong><br><br>
-      <video src="docs/evidences/acelerometro.mp4" controls width="560" style="max-width: 100%; border: 1px solid #d0d7de; border-radius: 12px;">
+      <strong> Integración del acelerómetro</strong><br><br>
+      <video src="docs/evidences/acelerometro.png" controls width="560" style="max-width: 100%; border: 1px solid #d0d7de; border-radius: 12px;">
         Tu visor no permite reproducir el video. Puedes <a href="docs/evidences/acelerometro.mp4">abrirlo aquí</a>.
       </video>
     </td>
