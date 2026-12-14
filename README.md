@@ -446,9 +446,7 @@ Capturas y video de la aplicación ejecutándose en un dispositivo Android. Las 
   <tr>
     <td colspan="2" align="center" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 16px;">
       <strong> Integración del acelerómetro</strong><br><br>
-      <video src="docs/evidences/acelerometro.png" controls width="560" style="max-width: 100%; border: 1px solid #d0d7de; border-radius: 12px;">
-        Tu visor no permite reproducir el video. Puedes <a href="docs/evidences/acelerometro.mp4">abrirlo aquí</a>.
-      </video>
+      <img src="docs/evidences/acelerometro.png" alt="Evidencia de integración del acelerómetro" width="560" style="max-width: 100%; border: 1px solid #d0d7de; border-radius: 12px;">
     </td>
   </tr>
 </table>
