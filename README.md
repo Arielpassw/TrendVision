@@ -406,11 +406,11 @@ Para instalarla mediante ADB en un dispositivo conectado:
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## 11. Descarga de la aplicación
+## 13.1. Descarga de la aplicación
 
 [Descargar TrendVision v1.0.0 para Android](https://github.com/Arielpassw/TrendVision/releases/download/v1.0.0/app-release.apk)
 
-## 12. Validación del proyecto
+## 14. Validación del proyecto
 
 La APK se publicará en la sección de Releases del repositorio:
 
@@ -486,10 +486,10 @@ Se debe comprobar:
 - Instalación y ejecución de la APK.
 
 
-## 13. Consideraciones y limitaciones
+## 16. Consideraciones y limitaciones
 Los resultados de estas comprobaciones deben respaldarse con evidencias reales.
 
-## 16. Decisiones técnicas
+## 17. Decisiones técnicas
 
 | Decisión | Justificación |
 |---|---|
@@ -501,7 +501,7 @@ Los resultados de estas comprobaciones deben respaldarse con evidencias reales.
 | Render | Permite mantener el backend desplegado y accesible mediante HTTPS. |
 | Motor de puntuación | Organiza los resultados mediante indicadores ponderados. |
 
-## 17. Uso de inteligencia artificial
+## 18. Uso de inteligencia artificial
 
 Se utilizó inteligencia artificial generativa como herramienta de apoyo durante el desarrollo del proyecto, principalmente para:
 
@@ -513,7 +513,7 @@ Se utilizó inteligencia artificial generativa como herramienta de apoyo durante
 
 La implementación, integración, revisión y validación del proyecto forman parte del trabajo de sus integrantes.
 
-## 18. Limitaciones actuales
+## 19. Limitaciones actuales
 
 - La disponibilidad de videos, miniaturas, estadísticas y perfiles depende de Eulerstream.
 - Algunos videos pueden dejar de estar disponibles o tener restricciones de acceso.
@@ -526,9 +526,7 @@ La implementación, integración, revisión y validación del proyecto forman pa
 - El backend desplegado puede tardar en responder después de períodos de inactividad.
 
 
-## 14. Mejoras futuras
-
-## 19. Mejoras futuras
+## 20. Mejoras futuras
 
 
 - Implementar persistencia local del historial de interacciones.
@@ -539,7 +537,6 @@ La implementación, integración, revisión y validación del proyecto forman pa
 - Mejorar el seguimiento de tendencias a lo largo del tiempo.
 - Ampliar las herramientas de análisis y visualización.
 
-## 15. Autoría
 
 ## 20. Video de demostración
 
