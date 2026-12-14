@@ -412,7 +412,11 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 También puedes transferir el APK al teléfono e instalarlo manualmente, según la configuración de seguridad del dispositivo.
 
-## 11. Validación del proyecto
+## 11. Descarga de la aplicación
+
+[Descargar TrendVision v1.0.0 para Android](https://github.com/Arielpassw/TrendVision/releases/download/v1.0.0/app-release.apk)
+
+## 12. Validación del proyecto
 
 Durante el desarrollo se utilizan los siguientes comandos:
 
@@ -440,7 +444,7 @@ flutter run
 
 Permite validar la interfaz, la conexión con el backend y el comportamiento del acelerómetro en un dispositivo compatible.
 
-## 12. Consideraciones y limitaciones
+## 13. Consideraciones y limitaciones
 
 - La disponibilidad de videos, miniaturas, estadísticas y perfiles depende de los datos proporcionados por Eulerstream.
 - Los videos pueden dejar de estar disponibles o tener restricciones de acceso en TikTok.
@@ -451,7 +455,7 @@ Permite validar la interfaz, la conexión con el backend y el comportamiento del
 - La aplicación requiere conexión a Internet para consultar recomendaciones.
 - Las puntuaciones representan indicadores calculados con los datos disponibles en cada consulta; no constituyen mediciones de crecimiento histórico real.
 
-## 13. Mejoras futuras
+## 14. Mejoras futuras
 
 - Integrar GPS para explorar contenido según la ubicación, cuando exista información geográfica suficiente.
 - Implementar persistencia local del historial de interacciones.
@@ -461,7 +465,7 @@ Permite validar la interfaz, la conexión con el backend y el comportamiento del
 - Añadir pruebas automatizadas para modelos, servicios y componentes de interfaz.
 - Incorporar documentación visual y evidencias de funcionamiento.
 
-## 14. Autoría
+## 15. Autoría
 
 **TrendVision**  
 Proyecto académico de desarrollo de aplicaciones móviles.
