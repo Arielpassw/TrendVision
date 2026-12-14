@@ -444,9 +444,10 @@ Capturas y video de la aplicación ejecutándose en un dispositivo Android. Las 
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center" style="border: 1px solid #d0d7de; border-radius: 16px; padding: 16px;">
-      <strong> Integración del acelerómetro</strong><br><br>
-      <img src="docs/evidences/acelerometro.png" alt="Evidencia de integración del acelerómetro" width="560" style="max-width: 100%; border: 1px solid #d0d7de; border-radius: 12px;">
+    <td colspan="2" align="center" style="border: 1px solid #8b5cf6; border-radius: 18px; padding: 22px;">
+      <h3>Integración del acelerómetro</h3>
+      <p>La aplicación detecta el movimiento del dispositivo y activa la búsqueda de tendencias.</p>
+      <img src="docs/evidences/acelerometro.png" alt="La aplicación detecta movimiento y busca tendencias" width="720" style="max-width: 100%; border: 2px solid #8b5cf6; border-radius: 16px;">
     </td>
   </tr>
 </table>
