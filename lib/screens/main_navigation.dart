@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'explore_screen.dart';
@@ -24,10 +23,7 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
@@ -35,8 +31,6 @@ class _MainNavigationState extends State<MainNavigation> {
             _selectedIndex = index;
           });
         },
-        backgroundColor: const Color(0xFF11182B),
-        indicatorColor: const Color(0xFF8B5CF6).withValues(alpha: 0.25),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),

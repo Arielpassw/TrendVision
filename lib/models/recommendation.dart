@@ -1,4 +1,3 @@
-
 class RecommendationVideo {
   final String id;
   final String description;
@@ -34,15 +33,9 @@ class RecommendationVideo {
       description: json['description']?.toString() ?? '',
       createdAt: json['createdAt']?.toString(),
       language: json['language']?.toString(),
-      author: RecommendationAuthor.fromJson(
-        _asMap(json['author']),
-      ),
-      indicators: RecommendationIndicators.fromJson(
-        _asMap(json['indicators']),
-      ),
-      media: RecommendationMedia.fromJson(
-        _asMap(json['media']),
-      ),
+      author: RecommendationAuthor.fromJson(_asMap(json['author'])),
+      indicators: RecommendationIndicators.fromJson(_asMap(json['indicators'])),
+      media: RecommendationMedia.fromJson(_asMap(json['media'])),
       hashtags: _asList(json['hashtags'])
           .map((item) {
             if (item is Map) {
@@ -52,12 +45,8 @@ class RecommendationVideo {
           })
           .where((item) => item.isNotEmpty)
           .toList(),
-      sound: RecommendationSound.fromJson(
-        _asMap(json['sound']),
-      ),
-      metadata: RecommendationMetadata.fromJson(
-        _asMap(json['metadata']),
-      ),
+      sound: RecommendationSound.fromJson(_asMap(json['sound'])),
+      metadata: RecommendationMetadata.fromJson(_asMap(json['metadata'])),
       trendIndicators: TrendIndicators.fromJson(
         _asMap(json['trendIndicators']),
       ),
@@ -83,9 +72,7 @@ class RecommendationAuthor {
     this.avatarUrl,
   });
 
-  factory RecommendationAuthor.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationAuthor.fromJson(Map<String, dynamic> json) {
     final avatar = _asMap(json['avatar']);
 
     return RecommendationAuthor(
@@ -93,7 +80,8 @@ class RecommendationAuthor {
       username: json['username']?.toString(),
       nickname: json['nickname']?.toString(),
       verified: json['verified'] == true,
-      avatarUrl: json['avatarUrl']?.toString() ??
+      avatarUrl:
+          json['avatarUrl']?.toString() ??
           avatar['medium']?.toString() ??
           avatar['thumbnail']?.toString() ??
           avatar['large']?.toString(),
@@ -122,9 +110,7 @@ class RecommendationIndicators {
     required this.height,
   });
 
-  factory RecommendationIndicators.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationIndicators.fromJson(Map<String, dynamic> json) {
     return RecommendationIndicators(
       views: _asNum(json['views']),
       likes: _asNum(json['likes']),
@@ -143,15 +129,9 @@ class RecommendationMedia {
   final String? dynamicCoverUrl;
   final String? videoUrl;
 
-  RecommendationMedia({
-    this.coverUrl,
-    this.dynamicCoverUrl,
-    this.videoUrl,
-  });
+  RecommendationMedia({this.coverUrl, this.dynamicCoverUrl, this.videoUrl});
 
-  factory RecommendationMedia.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationMedia.fromJson(Map<String, dynamic> json) {
     return RecommendationMedia(
       coverUrl: json['coverUrl']?.toString(),
       dynamicCoverUrl: json['dynamicCoverUrl']?.toString(),
@@ -160,8 +140,7 @@ class RecommendationMedia {
   }
 
   String? get thumbnailUrl {
-    return _validUrl(coverUrl) ??
-        _validUrl(dynamicCoverUrl);
+    return _validUrl(coverUrl) ?? _validUrl(dynamicCoverUrl);
   }
 }
 
@@ -170,15 +149,9 @@ class RecommendationSound {
   final String? title;
   final String? author;
 
-  RecommendationSound({
-    this.id,
-    this.title,
-    this.author,
-  });
+  RecommendationSound({this.id, this.title, this.author});
 
-  factory RecommendationSound.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationSound.fromJson(Map<String, dynamic> json) {
     return RecommendationSound(
       id: json['id']?.toString(),
       title: json['title']?.toString(),
@@ -200,9 +173,7 @@ class RecommendationMetadata {
     required this.isAiGenerated,
   });
 
-  factory RecommendationMetadata.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationMetadata.fromJson(Map<String, dynamic> json) {
     return RecommendationMetadata(
       location: _asMap(json['location']),
       playlistId: json['playlistId']?.toString(),
@@ -227,9 +198,7 @@ class TrendIndicators {
     required this.score,
   });
 
-  factory TrendIndicators.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory TrendIndicators.fromJson(Map<String, dynamic> json) {
     return TrendIndicators(
       relevance: _asNum(json['relevance']),
       interaction: _asNum(json['interaction']),
@@ -251,13 +220,11 @@ class RecommendationMetrics {
     required this.score,
   });
 
-  factory RecommendationMetrics.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory RecommendationMetrics.fromJson(Map<String, dynamic> json) {
     return RecommendationMetrics(
-      matchedTopics: _asList(json['matchedTopics'])
-          .map((item) => item.toString())
-          .toList(),
+      matchedTopics: _asList(
+        json['matchedTopics'],
+      ).map((item) => item.toString()).toList(),
       historyAffinity: _asNum(json['historyAffinity']),
       score: _asNum(json['score']),
     );
@@ -292,8 +259,7 @@ String? _validUrl(String? value) {
 
   final uri = Uri.tryParse(value);
 
-  if (uri == null ||
-      (uri.scheme != 'http' && uri.scheme != 'https')) {
+  if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
     return null;
   }
 

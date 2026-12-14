@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/recommendation_provider.dart';
+import '../theme/app_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -10,22 +10,17 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mi perfil'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Mi perfil')),
       body: Consumer<RecommendationProvider>(
         builder: (context, provider, child) {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              const CircleAvatar(
-                radius: 45,
-                backgroundColor: Color(0xFF8B5CF6),
-                child: Icon(
-                  Icons.person,
-                  size: 48,
-                  color: Colors.white,
+              const Center(
+                child: CircleAvatar(
+                  radius: 45,
+                  backgroundColor: AppColors.surfaceSecondary,
+                  child: Icon(Icons.person, size: 48, color: AppColors.cyan),
                 ),
               ),
               const SizedBox(height: 16),
@@ -35,6 +30,7 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -43,65 +39,61 @@ class ProfileScreen extends StatelessWidget {
                 child: Text(
                   'Descubre y analiza tendencias de TikTok',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
+                  style: TextStyle(color: AppColors.grey),
                 ),
               ),
               const SizedBox(height: 28),
+
               Card(
                 child: ListTile(
                   leading: const Icon(
                     Icons.video_library_outlined,
-                    color: Color(0xFF8B5CF6),
+                    color: AppColors.cyan,
                   ),
                   title: const Text('Videos consultados'),
-                  subtitle: const Text(
-                    'Resultados de la búsqueda actual',
-                  ),
+                  subtitle: const Text('Resultados de la búsqueda actual'),
                   trailing: Text(
                     '${provider.recommendations.length}',
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
+                      color: AppColors.cyan,
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
+
               Card(
                 child: ListTile(
-                  leading: const Icon(
-                    Icons.sensors,
-                    color: Color(0xFF8B5CF6),
-                  ),
+                  leading: const Icon(Icons.sensors, color: AppColors.cyan),
                   title: const Text('Acelerómetro'),
                   subtitle: const Text(
                     'Búsquedas mediante movimiento del dispositivo',
                   ),
                   trailing: const Icon(
-                    Icons.check_circle,
-                    color: Colors.green,
+                    Icons.info_outline,
+                    color: AppColors.grey,
                   ),
                 ),
               ),
               const SizedBox(height: 12),
+
               Card(
                 child: const ListTile(
-                  leading: Icon(
-                    Icons.cloud_outlined,
-                    color: Color(0xFF8B5CF6),
-                  ),
+                  leading: Icon(Icons.cloud_outlined, color: AppColors.pink),
                   title: Text('Servicio de recomendaciones'),
-                  subtitle: Text(
-                    'Conexión con el backend de TrendVision',
-                  ),
+                  subtitle: Text('Conexión con el backend de TrendVision'),
                 ),
               ),
               const SizedBox(height: 28),
+
               const Text(
                 'Acerca de TrendVision',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
               const SizedBox(height: 8),
@@ -109,19 +101,14 @@ class ProfileScreen extends StatelessWidget {
                 'TrendVision es una aplicación móvil que permite '
                 'explorar videos de TikTok, analizar sus indicadores '
                 'y descubrir contenido según los intereses del usuario.',
-                style: TextStyle(
-                  color: Colors.white70,
-                  height: 1.5,
-                ),
+                style: TextStyle(color: AppColors.grey, height: 1.5),
               ),
               const SizedBox(height: 16),
+
               const Center(
                 child: Text(
                   'TrendVision · Aplicación académica',
-                  style: TextStyle(
-                    color: Colors.white38,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: AppColors.muted, fontSize: 12),
                 ),
               ),
             ],

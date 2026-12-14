@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../models/recommendation.dart';
@@ -49,7 +48,9 @@ class RecommendationProvider extends ChangeNotifier {
       final data = result['data'];
 
       if (data is! Map) {
-        throw Exception('La respuesta del servidor no tiene el formato esperado.');
+        throw Exception(
+          'La respuesta del servidor no tiene el formato esperado.',
+        );
       }
 
       final recommendationsData = data['recommendations'];

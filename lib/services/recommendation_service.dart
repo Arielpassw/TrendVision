@@ -2,9 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class RecommendationService {
-  static const String baseUrl = 
-  
-  'https://trendvision-backend.onrender.com/api';
+  static const String baseUrl = 'https://trendvision-backend.onrender.com/api';
 
   Future<Map<String, dynamic>> getRecommendations({
     required String sourceType,

@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -8,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/recommendation.dart';
 import '../providers/recommendation_provider.dart';
 import '../services/motion_service.dart';
+import '../theme/app_colors.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -39,10 +39,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     'humor',
   ];
 
-  final Set<String> _selectedTopics = {
-    'tecnologia',
-    'entretenimiento',
-  };
+  final Set<String> _selectedTopics = {'tecnologia', 'entretenimiento'};
 
   @override
   void initState() {
@@ -112,9 +109,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     if (_selectedTopics.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Selecciona al menos una categoría.'),
-        ),
+        const SnackBar(content: Text('Selecciona al menos una categoría.')),
       );
       return;
     }
@@ -152,10 +147,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       appBar: AppBar(
         title: const Text(
           'TrendVision',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: const Color(0xFF151C32),
         elevation: 0,
@@ -254,9 +246,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   final selected = _selectedTopics.contains(topic);
 
                   return FilterChip(
-                    label: Text(
-                      topic[0].toUpperCase() + topic.substring(1),
-                    ),
+                    label: Text(topic[0].toUpperCase() + topic.substring(1)),
                     selected: selected,
                     onSelected: (value) {
                       setState(() {
@@ -284,15 +274,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton.icon(
-                  onPressed:
-                      provider.isLoading ? null : _searchRecommendations,
+                  onPressed: provider.isLoading ? null : _searchRecommendations,
                   icon: const Icon(Icons.auto_awesome),
                   label: const Text(
                     'Generar recomendaciones',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF8B5CF6),
@@ -312,9 +298,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     padding: EdgeInsets.all(24),
                     child: Column(
                       children: [
-                        CircularProgressIndicator(
-                          color: Color(0xFF8B5CF6),
-                        ),
+                        CircularProgressIndicator(color: Color(0xFF8B5CF6)),
                         SizedBox(height: 14),
                         Text(
                           'Analizando tendencias...',
@@ -326,10 +310,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
 
               if (provider.errorMessage != null)
-                _buildMessage(
-                  provider.errorMessage!,
-                  Colors.redAccent,
-                ),
+                _buildMessage(provider.errorMessage!, AppColors.error),
 
               if (!provider.isLoading &&
                   provider.errorMessage == null &&
@@ -365,18 +346,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
         color: const Color(0xFF151C32),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: _motionEnabled
-              ? const Color(0xFF8B5CF6)
-              : Colors.white12,
+          color: _motionEnabled ? const Color(0xFF8B5CF6) : Colors.white12,
         ),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.vibration,
-            color: Color(0xFFA78BFA),
-            size: 32,
-          ),
+          const Icon(Icons.vibration, color: Color(0xFFA78BFA), size: 32),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -392,19 +367,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const SizedBox(height: 5),
                 Text(
                   _motionMessage ?? 'Inicializando sensor...',
-                  style: const TextStyle(
-                    color: Colors.white60,
-                    fontSize: 12,
-                  ),
+                  style: const TextStyle(color: Colors.white60, fontSize: 12),
                 ),
               ],
             ),
           ),
           Icon(
             _motionEnabled ? Icons.check_circle : Icons.info_outline,
-            color: _motionEnabled
-                ? Colors.greenAccent
-                : Colors.orangeAccent,
+            color: _motionEnabled ? AppColors.success : AppColors.warning,
           ),
         ],
       ),
@@ -428,14 +398,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 18),
         decoration: BoxDecoration(
-          color: selected
-              ? const Color(0xFF6D45C0)
-              : const Color(0xFF151C32),
+          color: selected ? const Color(0xFF6D45C0) : const Color(0xFF151C32),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected
-                ? const Color(0xFF9B7AEF)
-                : Colors.white10,
+            color: selected ? const Color(0xFF9B7AEF) : Colors.white10,
           ),
         ),
         child: Column(
@@ -473,14 +439,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withValues(alpha: 0.4),
-        ),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
-      child: Text(
-        message,
-        style: TextStyle(color: color),
-      ),
+      child: Text(message, style: TextStyle(color: color)),
     );
   }
 
@@ -538,9 +499,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      _formatDuration(
-                        video.indicators.durationSeconds,
-                      ),
+                      _formatDuration(video.indicators.durationSeconds),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -672,43 +631,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       Icons.visibility_outlined,
                       video.indicators.views,
                     ),
-                    _buildMetric(
-                      Icons.favorite_border,
-                      video.indicators.likes,
-                    ),
+                    _buildMetric(Icons.favorite_border, video.indicators.likes),
                     _buildMetric(
                       Icons.mode_comment_outlined,
                       video.indicators.comments,
                     ),
-                    _buildMetric(
-                      Icons.share_outlined,
-                      video.indicators.shares,
-                    ),
-                    _buildMetric(
-                      Icons.bookmark_border,
-                      video.indicators.saves,
-                    ),
+                    _buildMetric(Icons.share_outlined, video.indicators.shares),
+                    _buildMetric(Icons.bookmark_border, video.indicators.saves),
                   ],
                 ),
 
                 const SizedBox(height: 18),
 
-                _buildScoreRow(
-                  'Relevancia',
-                  video.trendIndicators.relevance,
-                ),
+                _buildScoreRow('Relevancia', video.trendIndicators.relevance),
                 _buildScoreRow(
                   'Interacción',
                   video.trendIndicators.interaction,
                 ),
-                _buildScoreRow(
-                  'Popularidad',
-                  video.trendIndicators.popularity,
-                ),
-                _buildScoreRow(
-                  'Vigencia',
-                  video.trendIndicators.freshness,
-                ),
+                _buildScoreRow('Popularidad', video.trendIndicators.popularity),
+                _buildScoreRow('Vigencia', video.trendIndicators.freshness),
 
                 const SizedBox(height: 16),
 
@@ -753,10 +694,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 12),
                   Text(
                     'Publicado: ${_formatDate(video.createdAt!)}',
-                    style: const TextStyle(
-                      color: Colors.white38,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.white38, fontSize: 11),
                   ),
                 ],
               ],
@@ -782,16 +720,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
       return;
     }
 
-    final uri = Uri.https(
-      'www.tiktok.com',
-      '/@$username/video/$videoId',
-    );
+    final uri = Uri.https('www.tiktok.com', '/@$username/video/$videoId');
 
     try {
-      final opened = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
 
       if (!opened && mounted) {
         _showOpenVideoError(
@@ -801,18 +733,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
     } catch (error) {
       if (!mounted) return;
 
-      _showOpenVideoError(
-        'Ocurrió un error al intentar abrir TikTok.',
-      );
+      _showOpenVideoError('Ocurrió un error al intentar abrir TikTok.');
     }
   }
 
   void _showOpenVideoError(String message) {
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Widget _buildImagePlaceholder() {
@@ -832,26 +762,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return CircleAvatar(
       radius: 23,
       backgroundColor: const Color(0xFF34304F),
-      backgroundImage: avatarUrl != null &&
-              avatarUrl.startsWith('http')
+      backgroundImage: avatarUrl != null && avatarUrl.startsWith('http')
           ? NetworkImage(avatarUrl)
           : null,
-      child: avatarUrl == null ||
-              !avatarUrl.startsWith('http')
-          ? const Icon(
-              Icons.person,
-              color: Colors.white70,
-            )
+      child: avatarUrl == null || !avatarUrl.startsWith('http')
+          ? const Icon(Icons.person, color: Colors.white70)
           : null,
     );
   }
 
   Widget _buildScoreBadge(String text, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
@@ -875,10 +797,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         const SizedBox(width: 5),
         Text(
           _formatNumber(value),
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: Colors.white70, fontSize: 12),
         ),
       ],
     );
@@ -895,10 +814,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             width: 95,
             child: Text(
               label,
-              style: const TextStyle(
-                color: Colors.white60,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
             ),
           ),
           Expanded(
@@ -908,9 +824,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 value: normalizedScore / 100,
                 minHeight: 6,
                 backgroundColor: Colors.white10,
-                valueColor: const AlwaysStoppedAnimation(
-                  Color(0xFF8B5CF6),
-                ),
+                valueColor: const AlwaysStoppedAnimation(Color(0xFF8B5CF6)),
               ),
             ),
           ),
@@ -920,10 +834,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Text(
               normalizedScore.toStringAsFixed(1),
               textAlign: TextAlign.end,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 11,
-              ),
+              style: const TextStyle(color: Colors.white70, fontSize: 11),
             ),
           ),
         ],

@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -20,37 +19,30 @@ class MotionService {
 
   bool get isListening => _isListening;
 
-  void start({
-    required VoidCallback onShake,
-    Function(Object error)? onError,
-  }) {
+  void start({required VoidCallback onShake, Function(Object error)? onError}) {
     if (_isListening) return;
 
     _isListening = true;
 
-    _subscription = userAccelerometerEventStream(
-      samplingPeriod: SensorInterval.gameInterval,
-    ).listen(
-      (event) {
-        _detectShake(event, onShake);
-      },
-      onError: (Object error) {
-        stop();
-        onError?.call(error);
-      },
-      cancelOnError: false,
-    );
+    _subscription =
+        userAccelerometerEventStream(
+          samplingPeriod: SensorInterval.gameInterval,
+        ).listen(
+          (event) {
+            _detectShake(event, onShake);
+          },
+          onError: (Object error) {
+            stop();
+            onError?.call(error);
+          },
+          cancelOnError: false,
+        );
   }
 
-  void _detectShake(
-    UserAccelerometerEvent event,
-    VoidCallback onShake,
-  ) {
+  void _detectShake(UserAccelerometerEvent event, VoidCallback onShake) {
     // Calculamos la intensidad del movimiento en los tres ejes.
     final magnitude = math.sqrt(
-      event.x * event.x +
-          event.y * event.y +
-          event.z * event.z,
+      event.x * event.x + event.y * event.y + event.z * event.z,
     );
 
     if (magnitude < _shakeThreshold) return;
@@ -58,8 +50,7 @@ class MotionService {
     final now = DateTime.now();
 
     // Evitamos múltiples activaciones por una misma sacudida.
-    if (_lastShakeTime != null &&
-        now.difference(_lastShakeTime!) < _cooldown) {
+    if (_lastShakeTime != null && now.difference(_lastShakeTime!) < _cooldown) {
       return;
     }
 
