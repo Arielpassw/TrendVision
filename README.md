@@ -57,12 +57,12 @@ La propuesta consiste en ofrecer una experiencia que no se limite a mostrar vide
 
 Proyecto desarrollado por:
 
-| Integrante | Participación |
+| Integrante | Responsabilidad |
 |---|---|
-| Emilia Tana | Análisis, desarrollo e integración de TrendVision. |
-| Ariel Arias | Análisis, desarrollo e integración de TrendVision. |
+| Ariel Arias | Backend. |
+| Emilia Tana | Frontend. |
 
-Ambos integrantes participan en el desarrollo del proyecto, la integración de sus componentes y la preparación de los entregables.
+Ambos integrantes participan en la preparación de los entregables y en la integración de sus componentes.
 
 ## 6. Funcionalidades
 
