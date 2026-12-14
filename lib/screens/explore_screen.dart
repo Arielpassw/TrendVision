@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -143,13 +143,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final provider = context.watch<RecommendationProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1020),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
           'TrendVision',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.white),
         ),
-        backgroundColor: const Color(0xFF151C32),
+        backgroundColor: AppColors.surface,
         elevation: 0,
       ),
       body: SafeArea(
@@ -161,7 +161,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               const Text(
                 'Descubre tendencias',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                 ),
@@ -170,7 +170,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               const Text(
                 'Encuentra contenido relevante de TikTok '
                 'mediante análisis inteligente.',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
+                style: TextStyle(color: AppColors.grey, fontSize: 14),
               ),
               const SizedBox(height: 20),
 
@@ -208,18 +208,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
               TextField(
                 controller: _sourceController,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: AppColors.white),
                 decoration: InputDecoration(
                   hintText: _sourceType == 'hashtag'
                       ? 'Ejemplo: tecnologia'
                       : 'Ejemplo: tv_asahi_news',
-                  hintStyle: const TextStyle(color: Colors.white38),
+                  hintStyle: const TextStyle(color: AppColors.muted),
                   prefixIcon: Icon(
                     _sourceType == 'hashtag' ? Icons.tag : Icons.person,
-                    color: const Color(0xFF8B5CF6),
+                    color: AppColors.pink,
                   ),
                   filled: true,
-                  fillColor: const Color(0xFF151C32),
+                  fillColor: AppColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
@@ -234,7 +234,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
               const Text(
                 'Puedes elegir una o varias categorías.',
-                style: TextStyle(color: Colors.white60),
+                style: TextStyle(color: AppColors.grey),
               ),
 
               const SizedBox(height: 14),
@@ -257,11 +257,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         }
                       });
                     },
-                    selectedColor: const Color(0xFF6D45C0),
-                    backgroundColor: const Color(0xFF151C32),
-                    checkmarkColor: Colors.white,
+                    selectedColor: AppColors.cyan,
+                    backgroundColor: AppColors.surface,
+                    checkmarkColor: AppColors.background,
                     labelStyle: TextStyle(
-                      color: selected ? Colors.white : Colors.white70,
+                      color: selected ? AppColors.background : AppColors.grey,
                     ),
                     side: BorderSide.none,
                   );
@@ -281,8 +281,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B5CF6),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.pink,
+                    foregroundColor: AppColors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -298,11 +298,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     padding: EdgeInsets.all(24),
                     child: Column(
                       children: [
-                        CircularProgressIndicator(color: Color(0xFF8B5CF6)),
+                        CircularProgressIndicator(color: AppColors.pink),
                         SizedBox(height: 14),
                         Text(
                           'Analizando tendencias...',
-                          style: TextStyle(color: Colors.white70),
+                          style: TextStyle(color: AppColors.grey),
                         ),
                       ],
                     ),
@@ -322,7 +322,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     Text(
                       '${provider.total} videos',
                       style: const TextStyle(
-                        color: Colors.white54,
+                        color: AppColors.grey,
                         fontSize: 13,
                       ),
                     ),
@@ -343,15 +343,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF151C32),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: _motionEnabled ? const Color(0xFF8B5CF6) : Colors.white12,
+          color: _motionEnabled ? AppColors.pink : AppColors.border,
         ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.vibration, color: Color(0xFFA78BFA), size: 32),
+          const Icon(Icons.vibration, color: AppColors.cyan, size: 32),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -360,14 +360,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const Text(
                   'Detección de movimiento',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   _motionMessage ?? 'Inicializando sensor...',
-                  style: const TextStyle(color: Colors.white60, fontSize: 12),
+                  style: const TextStyle(color: AppColors.grey, fontSize: 12),
                 ),
               ],
             ),
@@ -398,20 +398,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 18),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF6D45C0) : const Color(0xFF151C32),
+          color: selected ? AppColors.cyan : AppColors.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected ? const Color(0xFF9B7AEF) : Colors.white10,
+            color: selected ? AppColors.cyan : AppColors.border,
           ),
         ),
         child: Column(
           children: [
-            Icon(icon, color: Colors.white, size: 28),
+            Icon(
+              icon,
+              color: selected ? AppColors.background : AppColors.white,
+              size: 28,
+            ),
             const SizedBox(height: 8),
             Text(
               title,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: selected ? AppColors.background : AppColors.white,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -425,7 +429,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return Text(
       title,
       style: const TextStyle(
-        color: Colors.white,
+        color: AppColors.white,
         fontSize: 17,
         fontWeight: FontWeight.bold,
       ),
@@ -454,9 +458,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFF151C32),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -482,7 +486,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 left: 12,
                 child: _buildScoreBadge(
                   'Tendencia ${video.trendIndicators.score.toStringAsFixed(1)}',
-                  const Color(0xFF8B5CF6),
+                  AppColors.pink,
                 ),
               ),
               if (video.indicators.durationSeconds > 0)
@@ -501,7 +505,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     child: Text(
                       _formatDuration(video.indicators.durationSeconds),
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -534,7 +538,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -543,7 +547,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 const SizedBox(width: 5),
                                 const Icon(
                                   Icons.verified,
-                                  color: Color(0xFF60A5FA),
+                                  color: AppColors.cyan,
                                   size: 16,
                                 ),
                               ],
@@ -553,7 +557,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             Text(
                               '@$username',
                               style: const TextStyle(
-                                color: Colors.white54,
+                                color: AppColors.grey,
                                 fontSize: 12,
                               ),
                             ),
@@ -562,7 +566,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                     _buildScoreBadge(
                       'TOP ${video.recommendation.score.toStringAsFixed(1)}',
-                      const Color(0xFF256D55),
+                      AppColors.cyan,
                     ),
                   ],
                 ),
@@ -576,7 +580,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 14,
                     height: 1.45,
                   ),
@@ -594,13 +598,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF272344),
+                          color: AppColors.surfaceSecondary,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
                           '#$hashtag',
                           style: const TextStyle(
-                            color: Color(0xFFC4B5FD),
+                            color: AppColors.pink,
                             fontSize: 11,
                           ),
                         ),
@@ -610,13 +614,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ],
 
                 const SizedBox(height: 18),
-                const Divider(color: Colors.white12),
+                const Divider(color: AppColors.border),
                 const SizedBox(height: 12),
 
                 const Text(
                   'Interacciones',
                   style: TextStyle(
-                    color: Colors.white70,
+                    color: AppColors.grey,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
@@ -660,8 +664,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     icon: const Icon(Icons.open_in_new),
                     label: const Text('Ver en TikTok'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF8B5CF6),
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.pink,
+                      foregroundColor: AppColors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -675,18 +679,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const Text(
                     'Categorías relacionadas',
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: AppColors.grey,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 7),
                   Text(
-                    video.recommendation.matchedTopics.join(' · '),
-                    style: const TextStyle(
-                      color: Color(0xFFA78BFA),
-                      fontSize: 12,
-                    ),
+                    video.recommendation.matchedTopics.join(' Â· '),
+                    style: const TextStyle(color: AppColors.cyan, fontSize: 12),
                   ),
                 ],
 
@@ -694,7 +695,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 12),
                   Text(
                     'Publicado: ${_formatDate(video.createdAt!)}',
-                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    style: const TextStyle(
+                      color: AppColors.muted,
+                      fontSize: 11,
+                    ),
                   ),
                 ],
               ],
@@ -747,11 +751,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   Widget _buildImagePlaceholder() {
     return Container(
-      color: const Color(0xFF252D46),
+      color: AppColors.surfaceSecondary,
       child: const Center(
         child: Icon(
           Icons.video_library_outlined,
-          color: Colors.white38,
+          color: AppColors.muted,
           size: 48,
         ),
       ),
@@ -761,12 +765,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget _buildAuthorAvatar(String? avatarUrl) {
     return CircleAvatar(
       radius: 23,
-      backgroundColor: const Color(0xFF34304F),
+      backgroundColor: AppColors.surfaceSecondary,
       backgroundImage: avatarUrl != null && avatarUrl.startsWith('http')
           ? NetworkImage(avatarUrl)
           : null,
       child: avatarUrl == null || !avatarUrl.startsWith('http')
-          ? const Icon(Icons.person, color: Colors.white70)
+          ? const Icon(Icons.person, color: AppColors.grey)
           : null,
     );
   }
@@ -781,7 +785,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       child: Text(
         text,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 11,
           fontWeight: FontWeight.bold,
         ),
@@ -793,11 +797,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: Colors.white54),
+        Icon(icon, size: 16, color: AppColors.grey),
         const SizedBox(width: 5),
         Text(
           _formatNumber(value),
-          style: const TextStyle(color: Colors.white70, fontSize: 12),
+          style: const TextStyle(color: AppColors.grey, fontSize: 12),
         ),
       ],
     );
@@ -814,7 +818,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             width: 95,
             child: Text(
               label,
-              style: const TextStyle(color: Colors.white60, fontSize: 12),
+              style: const TextStyle(color: AppColors.grey, fontSize: 12),
             ),
           ),
           Expanded(
@@ -823,8 +827,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: LinearProgressIndicator(
                 value: normalizedScore / 100,
                 minHeight: 6,
-                backgroundColor: Colors.white10,
-                valueColor: const AlwaysStoppedAnimation(Color(0xFF8B5CF6)),
+                backgroundColor: AppColors.border,
+                valueColor: const AlwaysStoppedAnimation(AppColors.cyan),
               ),
             ),
           ),
@@ -834,7 +838,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: Text(
               normalizedScore.toStringAsFixed(1),
               textAlign: TextAlign.end,
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
+              style: const TextStyle(color: AppColors.grey, fontSize: 11),
             ),
           ),
         ],
