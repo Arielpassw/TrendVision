@@ -406,15 +406,12 @@ Para instalarla mediante ADB en un dispositivo conectado:
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-### Descarga
-
-<<<<<<< Updated upstream
 ## 11. Descarga de la aplicación
 
 [Descargar TrendVision v1.0.0 para Android](https://github.com/Arielpassw/TrendVision/releases/download/v1.0.0/app-release.apk)
 
 ## 12. Validación del proyecto
-=======
+
 La APK se publicará en la sección de Releases del repositorio:
 
 **[Descargar TrendVision para Android](https://github.com/Arielpassw/TrendVision/releases)**
@@ -450,7 +447,7 @@ Una vez creadas las imágenes, se recomienda guardarlas en `docs/evidences/` y u
 **Nota:** las imágenes anteriores son rutas previstas para las evidencias; deben agregarse los archivos correspondientes para que se visualicen en GitHub.
 
 ## 15. Pruebas y validación
->>>>>>> Stashed changes
+
 
 Durante el desarrollo se utilizan los siguientes comandos:
 
@@ -488,11 +485,9 @@ Se debe comprobar:
 - Detección de movimientos mediante el acelerómetro.
 - Instalación y ejecución de la APK.
 
-<<<<<<< Updated upstream
+
 ## 13. Consideraciones y limitaciones
-=======
 Los resultados de estas comprobaciones deben respaldarse con evidencias reales.
->>>>>>> Stashed changes
 
 ## 16. Decisiones técnicas
 
@@ -530,11 +525,11 @@ La implementación, integración, revisión y validación del proyecto forman pa
 - Las puntuaciones representan indicadores calculados con los datos disponibles en cada consulta y no mediciones históricas de crecimiento real.
 - El backend desplegado puede tardar en responder después de períodos de inactividad.
 
-<<<<<<< Updated upstream
+
 ## 14. Mejoras futuras
-=======
+
 ## 19. Mejoras futuras
->>>>>>> Stashed changes
+
 
 - Implementar persistencia local del historial de interacciones.
 - Personalizar las recomendaciones según el comportamiento del usuario.
@@ -544,11 +539,9 @@ La implementación, integración, revisión y validación del proyecto forman pa
 - Mejorar el seguimiento de tendencias a lo largo del tiempo.
 - Ampliar las herramientas de análisis y visualización.
 
-<<<<<<< Updated upstream
 ## 15. Autoría
-=======
+
 ## 20. Video de demostración
->>>>>>> Stashed changes
 
 El proyecto contará con un video de demostración de entre 3 y 5 minutos que mostrará:
 
@@ -581,8 +574,7 @@ https://trendvision-backend.onrender.com/api
 
 ---
 
-<<<<<<< Updated upstream
 *La documentación describe el estado de desarrollo del proyecto y podrá actualizarse conforme se incorporen nuevas funcionalidades.*
-=======
+
 *TrendVision es un proyecto académico en evolución. Esta documentación describe sus funcionalidades, arquitectura, tecnologías y limitaciones correspondientes a la versión desarrollada.*
->>>>>>> Stashed changes
+
