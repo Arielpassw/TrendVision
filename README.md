@@ -558,7 +558,7 @@ El proyecto contará con un video de demostración de entre 3 y 5 minutos que mo
 - El tratamiento de un error.
 - La participación de cada integrante.
 
-**Enlace al video:** pendiente de publicación.
+ [Desmostración](https://youtu.be/Ozsa88fumc4)
 
 ## 21. Información del proyecto
 
